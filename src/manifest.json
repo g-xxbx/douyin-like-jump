@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "抖音喜欢列表 · 快速跳转",
+  "version": "2.1.0",
+  "description": "为抖音网页版「喜欢」列表提供一键跳到底部、跳到指定序号/点赞时间的跳转能力。",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://*.douyin.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.douyin.com/user/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.douyin.com/user/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://www.douyin.com/*"]
+    }
+  ],
+  "action": {
+    "default_title": "抖音喜欢列表快速跳转",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
